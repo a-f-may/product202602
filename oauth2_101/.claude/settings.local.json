@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where:*)",
+      "Bash(MAVEN_SKIP_RC=true ./mvnw spring-boot:run:*)",
+      "Bash(java:*)"
+    ]
+  }
+}

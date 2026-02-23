@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: oauth2_101
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/oauth2_101}
+    username: ${DB_USERNAME:app}
+    password: ${DB_PASSWORD:app}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+
+google:
+  redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:5173/auth/callback}
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: ${JWT_SECRET:this-is-a-default-secret-key-for-dev-only-32chars!}
+  expiration-ms: 3600000
